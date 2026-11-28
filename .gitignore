@@ -31,6 +31,9 @@ playwright-report
 lighthouse-report
 .lighthouseci
 
+# Private roadmap: priorities, owner data, and interview notes stay local (decisions: docs/decisions.md)
+ROADMAP.md
+
 # Claude Code: project config is committed; personal settings stay local
 .claude/settings.local.json
 .claude/hooks/pre-edit-notice.js

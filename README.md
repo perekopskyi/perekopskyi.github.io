@@ -48,6 +48,6 @@ Merging to `main` publishes the site. The deploy job runs only after the CI job 
 
 `vite.config.ts` sets `base` to `/` because this is a user site at the domain root.
 
-## Roadmap
+## Decisions
 
-Priorities, open items, the data still needed from the owner, and standing design and scope decisions are in [`ROADMAP.md`](ROADMAP.md).
+Standing scope, content, design, and performance decisions are in [`docs/decisions.md`](docs/decisions.md).

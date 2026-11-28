@@ -7,7 +7,7 @@ Review and suggest updates for CLAUDE.md after task completion. Re-read CLAUDE.m
 
 ## Project
 
-Personal portfolio of Yevhenii Perekopskyi, Senior Full-stack Engineer, at <https://perekopskyi.github.io/>. Its job is to help land a senior full-stack role: a hiring manager should be able to verify the CV in five minutes. Priorities and open work live in `ROADMAP.md`; check it before starting a feature and update its status table when a PR opens or merges.
+Personal portfolio of Yevhenii Perekopskyi, Senior Full-stack Engineer, at <https://perekopskyi.github.io/>. Its job is to help land a senior full-stack role: a hiring manager should be able to verify the CV in five minutes. Priorities and open work live in `ROADMAP.md`, a private file that is git-ignored and never committed: check it before starting a feature and update its status table when a PR opens or merges. Public scope, content, design, and performance decisions live in `docs/decisions.md`; update it in the same PR when a decision changes.
 
 All site copy, code, and comments are in English.
 
