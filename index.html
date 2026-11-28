@@ -4,12 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <!-- Page-specific tags. The prerender replaces this block per page (src/lib/pageMeta.ts). -->
+    <!--page-meta-->
     <title>%SITE_TITLE%</title>
-    <meta
-      name="description"
-      content="%SITE_DESCRIPTION%"
-    />
+    <meta name="description" content="%SITE_DESCRIPTION%" />
     <link rel="canonical" href="https://perekopskyi.github.io/" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:url" content="https://perekopskyi.github.io/" />
+    <meta name="twitter:title" content="%SITE_TITLE%" />
+    <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+    <!--/page-meta-->
     <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161411" media="(prefers-color-scheme: dark)" />
     <script>
@@ -29,22 +34,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="%SITE_FULL_NAME%" />
-    <meta property="og:title" content="%SITE_TITLE%" />
-    <meta
-      property="og:description"
-      content="%SITE_DESCRIPTION%"
-    />
-    <meta property="og:url" content="https://perekopskyi.github.io/" />
     <meta property="og:image" content="https://perekopskyi.github.io/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="%SITE_FULL_NAME%, %SITE_ROLE%" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="%SITE_TITLE%" />
-    <meta
-      name="twitter:description"
-      content="%SITE_DESCRIPTION%"
-    />
     <meta name="twitter:image" content="https://perekopskyi.github.io/og.png" />
     <meta name="twitter:image:alt" content="%SITE_FULL_NAME%, %SITE_ROLE%" />
     <script type="application/ld+json">%SITE_JSON_LD%</script>

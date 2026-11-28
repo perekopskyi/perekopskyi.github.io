@@ -1,9 +1,10 @@
 import type { Project } from "../types/content.ts";
 
 /**
- * Featured work. A project is rendered only when `published` is true and
- * `summary` is non-empty. Leave url, githubUrl, and technologies empty until
- * they are confirmed. Do not add metrics that are not already stated here.
+ * Featured work. A project is rendered (and gets its own page) only when
+ * `published` is true and `name` and `summary` are non-empty. Leave url,
+ * githubUrl, and technologies empty until they are confirmed. Do not add
+ * metrics that are not already stated here.
  */
 export const projects: Project[] = [
   {
@@ -23,6 +24,50 @@ export const projects: Project[] = [
     statusLabel: "In production",
     published: true,
     cover: "bracket",
+  },
+  {
+    id: "charity-admin-panel",
+    name: "Charity platform admin panel",
+    summary:
+      "The admin panel of a charity donation platform where foundations, businesses, and projects raise money and goods, and donors earn cashback and bonuses. I built the frontend as a volunteer in 2026. The product is under NDA, so it is not named here.",
+    category: "Volunteer",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "next-intl",
+      "Formik",
+      "Yup",
+      "Cypress",
+      "AWS",
+    ],
+    achievements: [
+      "Dashboard with KPI cards and cash and product donation charts.",
+      "Management sections for funds, businesses, projects, products, orders, categories, and reports.",
+      "Loyalty program and bonus management.",
+      "Profile with a password change form.",
+      "Interface localisation with next-intl.",
+      "Form validation with Formik and Yup; end-to-end tests with Cypress.",
+    ],
+    status: "mvp",
+    statusLabel: "MVP",
+    published: true,
+    // Test data only. Personal data and non-English labels are blurred.
+    gallery: [
+      {
+        file: "charity-admin/dashboard",
+        alt: "Dashboard: donation totals, a monthly chart of cash and product donations, and products transferred by category",
+        width: 1920,
+        height: 1063,
+      },
+      {
+        file: "charity-admin/profile",
+        alt: "Profile page with personal information (blurred) and a password change form",
+        width: 1920,
+        height: 1065,
+      },
+    ],
   },
   {
     id: "prydniprovets",
@@ -105,3 +150,20 @@ export const projects: Project[] = [
     cover: "commercial",
   },
 ];
+
+export function isVisible(project: Project): boolean {
+  return project.published && project.name.trim() !== "" && project.summary.trim() !== "";
+}
+
+/** Projects shown on the page; each one also gets /projects/<id>/. */
+export function visibleProjects(): Project[] {
+  return projects.filter(isVisible);
+}
+
+export function findProject(id: string): Project | undefined {
+  return visibleProjects().find((project) => project.id === id);
+}
+
+export function projectPath(id: string): string {
+  return `/projects/${id}/`;
+}

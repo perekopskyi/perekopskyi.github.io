@@ -139,7 +139,8 @@ export function CvDocument() {
                   <Text style={styles.entryMeta}>{project.statusLabel}</Text>
                 </View>
                 <Text>{project.summary}</Text>
-                <Bullets items={project.achievements} />
+                {/* Outcomes only: MVP feature lists stay on the site, which keeps the CV to two pages. */}
+                {project.status === "live" ? <Bullets items={project.achievements} /> : null}
                 {project.technologies.length > 0 ? (
                   <Text style={styles.tech}>{project.technologies.join(" · ")}</Text>
                 ) : null}

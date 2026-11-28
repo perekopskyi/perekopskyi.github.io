@@ -117,6 +117,8 @@ test("serves the CV as a PDF and links to it only once experience is published",
   expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
   // Contacts and URLs are plain text: no clickable link annotations.
   expect(pdf.toString("latin1")).not.toMatch(/\/Subtype\s*\/Link|\/URI/);
+  // A senior CV stays at two pages at most.
+  expect(pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0).toBeLessThanOrEqual(2);
 
   await page.goto("/");
   const heroLink = page.getByRole("link", { name: "Download CV (PDF)" });

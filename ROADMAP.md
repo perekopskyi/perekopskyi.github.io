@@ -2,12 +2,13 @@
 
 Goal: the site should help land a **Senior Full-stack Developer** role. A hiring manager should be able to verify the CV in five minutes and leave with questions for the interview.
 
-Last updated: 2026-11-27. The site is live at [perekopskyi.github.io](https://perekopskyi.github.io/) and deploys from `main` through GitHub Actions after CI passes.
+Last updated: 2026-11-28. The site is live at [perekopskyi.github.io](https://perekopskyi.github.io/) and deploys from `main` through GitHub Actions after CI passes.
 
 ## Status at a glance
 
-- **Done:** positioning, experience from the CV, prerendering, CV PDF, tests and Lighthouse in CI, Markdown lint, sitemap, dark mode with a toggle, dependency audit in CI. 12 of 20 items are closed.
-- **Blocked on owner data:** #3 verifiable projects, #8 case study, #9 skill evidence (part), #14 live metrics, #16 notes, #17 booking link.
+- **Done:** positioning, experience from the CV, prerendering, CV PDF, tests and Lighthouse in CI, Markdown lint, sitemap, dark mode with a toggle, dependency audit in CI. 12 of 22 items are closed.
+- **In review:** #21 project pages with route transitions and #22 screenshot gallery, with the charity platform admin panel as the first project that has screenshots (`feat/project-pages-gallery`).
+- **Blocked on owner data:** #3 verifiable projects (part), #8 case study, #9 skill evidence (part), #14 live metrics, #16 notes, #17 booking link.
 - **Open, no data needed:** #15 AI chat (needs an owner decision). #20 waits on an upstream release.
 
 ## Initial diagnosis (before the first pass)
@@ -24,7 +25,7 @@ Legend: ⬜ todo · 🟡 in progress / PR open · ✅ done · ⏸ blocked on own
 | --- | ------ | ----- | -------- |
 | 1 | **Fill in Experience** (`src/data/experience.ts`) — company or anonymised domain, title, dates, 2–3 measurable outcomes per role | "8+ years" without a single employer is the biggest red flag on the page | ✅ #8, from the CV |
 | 2 | **Separate shipped work from concepts** — Bracket Builder and Garden panel under "Selected work"; Performance Monitor and E2E Generator under a smaller "Exploring" block | Concepts next to production work read as padding | ✅ #4 |
-| 3 | **Make projects verifiable** — live URL, repository, stack, a real screenshot for Bracket Builder and Garden panel | "10,000+ users" with no link proves nothing | ⏸ needs data (Garden stack is in; no URLs anywhere yet) |
+| 3 | **Make projects verifiable** — live URL, repository, stack, a real screenshot for Bracket Builder and Garden panel | "10,000+ users" with no link proves nothing | 🟡 the charity admin panel (NDA, volunteer MVP) has stack and screenshots, on `feat/project-pages-gallery`. ⏸ Bracket Builder and Garden panel still need URLs and screenshots |
 | 4 | **Full name** in `<title>`, H1, JSON-LD, OG — match LinkedIn (Yevhenii Perekopskyi) | Recruiters search by full name and cross-check LinkedIn | ✅ #4, spelling confirmed by the CV |
 | 5 | **Download CV (PDF)** | Recruiters forward PDFs; no PDF means you get skipped | ✅ #7, #8; contacts are plain text since #12 |
 | 6 | **Rewrite the Hero** with concrete positioning instead of generic words ("reliable, scalable, user-focused") | The first screen must say what you do and prove it | ✅ #4 |
@@ -34,7 +35,7 @@ Legend: ⬜ todo · 🟡 in progress / PR open · ✅ done · ⏸ blocked on own
 
 | # | Item | Why | Status |
 | --- | ------ | ----- | -------- |
-| 8 | **Case study page** for Bracket Builder (and later Garden panel): problem and constraints, architecture diagram, key decisions and trade-offs, what went wrong, numbers | This is what I ask about in an interview. Have the answer on the page | ⏸ needs data |
+| 8 | **Case study page** for Bracket Builder (and later Garden panel): problem and constraints, architecture diagram, key decisions and trade-offs, what went wrong, numbers | This is what I ask about in an interview. Have the answer on the page | ⏸ needs data. Every project now has its own page (#21), so a case study only needs content |
 | 9 | **Back every skill with evidence** — tie skills to projects or roles; drop non-skills ("Scalable applications") and tool names (Cursor, Devin) | NestJS, GraphQL, AWS Lambda, microservices are claimed but nothing on the page shows them | 🟡 #8: skills match the CV, unbacked claims removed. ⏸ NestJS, GraphQL, AWS still lack a role bullet or project that shows them |
 | 10 | **Engineering quality of the site itself** — Playwright smoke and accessibility tests, Lighthouse budget in CI, "Source of this site" link | Cheap, strong signal; Playwright is already listed as a skill | ✅ #6; Markdown lint added in #13 |
 | 11 | **Prerender HTML at build time** | Content is client-rendered only today; prerendering is required for case-study URLs and helps crawlers | ✅ #5 |
@@ -52,6 +53,8 @@ Legend: ⬜ todo · 🟡 in progress / PR open · ✅ done · ⏸ blocked on own
 | 18 | Dark mode, active-section highlight in nav | Nice, minor hiring impact | S | ✅ #16, dark mode follows the system, with a moon/sun toggle in the header; nav marks the section in view. Also fixes sideways scroll at 360px (long contact links) |
 | 19 | Generate `sitemap.xml` `lastmod` at build time (or drop it) | The hand-written date (2026-11-04) is already stale | XS | ✅ #15, generated at build; `lastmod` = last content commit |
 | 20 | Remove the `katex` override in `pnpm-workspace.yaml` once `micromark-extension-math` (via markdownlint) allows katex ≥ 0.18.2 | Overrides are debt; the dependency should resolve on its own | XS | ⏸ waiting on upstream |
+| 21 | Project pages: `/projects/<id>/` for every published project, client routing with TanStack Router, each page prerendered with its own title, description, and canonical; animated route transitions | A link a recruiter can share; the base for case studies (#8) | M | 🟡 `feat/project-pages-gallery` |
+| 22 | Universal screenshot gallery: thumbnails and an accessible lightbox; the first screenshot replaces the SVG cover on the card | Real screenshots are the cheapest proof that a project exists | S | 🟡 `feat/project-pages-gallery` |
 
 ## Do not add
 
@@ -63,20 +66,22 @@ Carried over from the original implementation plan (2026-11-04), which is now re
 
 ### Scope
 
-- One page with in-page anchors, no client-side router. Revisit only for case-study URLs (#8); the prerender step from #5 is the base for that.
+- A home page with in-page anchors plus one page per published project (#21). Client routing uses TanStack Router with code-based routes in `src/router.tsx`. Every route is prerendered to its own HTML file, and `dist/404.html` covers unknown URLs. Case studies (#8) extend the project page.
 - English only. No analytics, no third-party scripts, no contact form, no backend for the page itself.
 - The old HTML/CSS exercises (`/strict/`, `/YouTubeOnJS/`, …) were removed on purpose; they live in git history.
 
 ### Content honesty
 
 - Concepts and experiments say so in a visible text label ("Concept", "Experiment") and describe what they *explore*, never what they *delivered*.
-- Commercial or NDA work stays `published: false` until it can be described without breaking confidentiality.
+- Commercial or NDA work stays `published: false` until it can be described without breaking confidentiality. NDA work can be published without the product name, as the charity admin panel is.
+- Screenshots never show personal data or test numbers presented as results. Blur personal data before the image enters the repository; the originals stay out of git.
 
 ### Design
 
 - Editorial, not a SaaS template: warm paper ground, serif display (Fraunces, about weight 520) for the hero and section titles only, Public Sans for reading. One deep green accent for availability, links, and focus. Tokens live in `src/index.css`.
 - Left-aligned, 1120px content width, hero not centered. Projects are full-width alternating rows with a large muted index instead of badges; skills are one quiet line per group, no pills; Contact is the single dark band.
 - Motion: opacity plus a 12px rise, about 500 ms, ease-out, once. Sticky header with a hairline. No glow, gradient mesh, glassmorphism, or looping animation.
+- Route changes use the native View Transitions API: the page fades out and the new one rises in, the header stays still, and a project's media morphs between its card and its page. The gallery lightbox and the mobile menu animate in. Reduced motion turns all of it off.
 - Status is never conveyed by colour alone. Muted text keeps at least 4.5:1 contrast on paper.
 - Dark mode follows `prefers-color-scheme` by default. A moon/sun icon button in the header, sized like the nav text, stores an explicit choice; an inline head script applies it before first paint, so the prerendered page never flashes the wrong theme. Choosing the system theme clears the stored choice. Both themes keep the same roles: warm paper, ink, one green accent. Contact stays the one inverted band.
 - The page never scrolls sideways down to 320px wide; e2e checks 320, 360, and Pixel 7 widths.
@@ -84,14 +89,15 @@ Carried over from the original implementation plan (2026-11-04), which is now re
 ### Performance
 
 - Fonts are self-hosted, latin subset, `font-display: swap`, only the weights in use.
-- When a bitmap screenshot replaces an SVG cover (#3): store it in `public/projects/`, set explicit `width` and `height`, `decoding="async"`, and `loading="lazy"` on every card except the first. Keep the Lighthouse budget green.
-- Framer Motion is the only animation dependency. Revisit if the bundle grows.
+- Screenshots live in `public/projects/<project>/` as WebP at 960w and 1920w (`<name>-960.webp`, `<name>-1920.webp`), served with `srcset`, explicit `width` and `height`, `decoding="async"`, and `loading="lazy"` except above the fold. Keep the Lighthouse budget green; it checks `/` and one project page.
+- Framer Motion is the only animation library; route transitions use the browser's View Transitions API and CSS. TanStack Router added about 31 kB gzip of JavaScript (123 → 154 kB). Revisit if the bundle grows further.
 
 ## Data needed from the owner
 
 - [x] Employment history — taken from the CV (#8)
 - [ ] Bracket Builder: live URL, repo (if public), stack, screenshot, how "10,000+ users" is measured
 - [ ] Garden panel: live/demo URL, repo, screenshot
+- [x] Charity platform admin panel: description, role, stack, and two screenshots (personal data blurred). No results to show yet: it is an MVP. AWS there is hosting, not the owner's infrastructure work, so it does not close #9
 - [x] Full-name spelling — confirmed by the CV
 - [ ] Cal.com (or similar) link, if wanted
 - [ ] Where NestJS, GraphQL, and AWS were used (a project or a role bullet). AWS Lambda and microservices were dropped
@@ -162,3 +168,12 @@ One branch and one pull request per item. #4–#8 and #10–#11 were stacked and
 **Still open, in order of hiring impact.** Unchanged from the previous review: #3 verifiable projects, #8 case study, #9 skill evidence, then one flagship feature (#14 or #15). All of them need owner input first.
 
 **Next code-only steps,** if there is time before the owner data arrives: #19 (sitemap `lastmod`, minutes), then #18 (active-section highlight; dark mode only if it keeps the editorial palette and passes the Lighthouse budget).
+
+## Review after project pages (2026-11-28)
+
+**What changed.** The site is no longer a single page: every published project has a prerendered URL (#21), and projects can carry screenshots (#22). The charity platform admin panel is the first project with real screenshots. It sits second in Selected work, as an MVP built as a volunteer, with no claimed results.
+
+- Route changes animate through the View Transitions API, the gallery lightbox and mobile menu animate in, and reduced motion turns it all off.
+- The CV PDF lists only outcomes for live projects; MVP feature lists stay on the site. This keeps the CV to two pages, and a test now enforces that limit.
+
+**Still open, in order of hiring impact.** #3 screenshots and links for Bracket Builder and Garden panel (the gallery is ready for them), #8 case study (the page exists), #9 skill evidence, then one flagship feature (#14 or #15).
