@@ -23,7 +23,7 @@ pnpm test:lighthouse # Lighthouse budget (performance, a11y, best practices, SEO
 
 Run `pnpm build` before either test command. Install the browser once with `pnpm exec playwright install chromium`.
 
-`pnpm dev` starts the local site. `pnpm build` typechecks, builds, and prerenders the page into static HTML in `dist/`.
+`pnpm dev` starts the local site. `pnpm build` typechecks, builds, and prerenders every page into static HTML in `dist/`: the home page, one page per published project (`/projects/<id>/`), and `404.html`.
 
 CI (`.github/workflows/ci.yml`) runs a dependency audit, typecheck, lint, build, Playwright, and Lighthouse on every pull request. The audit fails on moderate or worse in production dependencies and on high or worse anywhere. The deploy workflow runs the same job before publishing.
 
@@ -38,7 +38,7 @@ All public copy lives in `src/data/`.
 | `src/data/skills.ts` | Skill groups |
 | `src/data/experience.ts` | Employment history |
 
-A project is shown only when `published` is true and the summary is filled in. A role is shown only when `published` is true and both company and position are filled in. `null` contact fields stay off the page. Leave unknown values empty.
+A project is shown, and gets its own page, only when `published` is true and the summary is filled in. Screenshots go in `public/projects/<project>/` as WebP at 960w and 1920w and are listed in the project's `gallery`. A role is shown only when `published` is true and both company and position are filled in. `null` contact fields stay off the page. Leave unknown values empty.
 
 ## Deployment
 

@@ -3,14 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { education } from "./src/data/experience.ts";
 import { site } from "./src/data/site.ts";
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
+import { escapeHtml } from "./src/lib/html.ts";
 
 /**
  * Fills %SITE_*% placeholders in index.html from src/data/site.ts so the

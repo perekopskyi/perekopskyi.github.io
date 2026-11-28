@@ -5,10 +5,13 @@ import { useEffect, useState } from "react";
  * (for example while the hero, which has no nav link, is in view).
  *
  * Starts as null on the server and on the first client render, so prerendered
- * markup and hydration match; it updates only after mount.
+ * markup and hydration match; it updates only after mount. `pathname` re-runs
+ * the lookup after a client-side page change (the sections exist only on "/").
  */
-export const useActiveSection = (ids: readonly string[]): string | null => {
-  const [active, setActive] = useState<string | null>(null);
+export const useActiveSection = (ids: readonly string[], pathname: string): string | null => {
+  // Remembers which page the observation belongs to, so a stale id is never
+  // reported after a client-side page change.
+  const [active, setActive] = useState<{ pathname: string; id: string | null } | null>(null);
 
   useEffect(() => {
     const sections = ids
@@ -26,7 +29,7 @@ export const useActiveSection = (ids: readonly string[]): string | null => {
         }
         // A thin band in the middle of the viewport: at most one section is in it.
         const current = sections.find((section) => intersecting.get(section.id));
-        setActive(current ? current.id : null);
+        setActive({ pathname, id: current ? current.id : null });
       },
       { rootMargin: "-50% 0px -50% 0px" },
     );
@@ -35,7 +38,7 @@ export const useActiveSection = (ids: readonly string[]): string | null => {
       observer.observe(section);
     }
     return () => observer.disconnect();
-  }, [ids]);
+  }, [ids, pathname]);
 
-  return active;
+  return active?.pathname === pathname ? active.id : null;
 };

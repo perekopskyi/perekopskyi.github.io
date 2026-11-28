@@ -1,4 +1,5 @@
-import { projects } from "../../data/projects.ts";
+import { Link } from "@tanstack/react-router";
+import { visibleProjects } from "../../data/projects.ts";
 import type { Project, ProjectStatus } from "../../types/content.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
 import { ProjectCard } from "../ui/ProjectCard.tsx";
@@ -7,12 +8,8 @@ import { SectionHeading } from "../ui/SectionHeading.tsx";
 
 const shippedStatuses: ReadonlySet<ProjectStatus> = new Set(["live", "mvp", "confidential"]);
 
-function isVisible(project: Project): boolean {
-  return project.published && project.name.trim() !== "" && project.summary.trim() !== "";
-}
-
 export const Projects = () => {
-  const visible = projects.filter(isVisible);
+  const visible = visibleProjects();
   const shipped = visible.filter((project) => shippedStatuses.has(project.status));
   const exploring = visible.filter((project) => !shippedStatuses.has(project.status));
 
@@ -62,20 +59,28 @@ interface ExploringItemProps {
 
 const ExploringItem = ({ project }: ExploringItemProps) => {
   return (
-    <article>
+    <article className="group relative">
       <p className="text-xs tracking-[0.16em] text-muted uppercase">
         {project.statusLabel}
         <span aria-hidden="true"> · </span>
         {project.category}
       </p>
-      <h4 className="mt-2 font-serif text-xl font-[520] tracking-tight text-ink">{project.name}</h4>
+      <h4 className="mt-2 font-serif text-xl font-[520] tracking-tight text-ink">
+        <Link
+          to="/projects/$projectId/"
+          params={{ projectId: project.id }}
+          className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line after:absolute after:inset-0"
+        >
+          {project.name}
+        </Link>
+      </h4>
       <p className="mt-2 text-sm leading-relaxed text-ink">{project.summary}</p>
       {project.githubUrl ? (
         <a
           href={project.githubUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="mt-2 inline-flex min-h-11 items-center text-sm text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+          className="relative z-10 mt-2 inline-flex min-h-11 items-center text-sm text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
         >
           Source
           <span className="sr-only"> (opens in a new tab)</span>

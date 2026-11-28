@@ -78,6 +78,64 @@
   }
 }
 
+/*
+ * Page transitions (View Transitions API, started by the router on a path change).
+ * The page fades out and the new one fades in with the same 12px rise as Reveal.
+ * The header keeps its own name so it stays still, and each project's media has
+ * view-transition-name project-<id>, so it morphs between the card and its page.
+ * Browsers without the API change pages instantly.
+ */
+header {
+  view-transition-name: site-header;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-out 180ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 420ms ease-out 80ms both;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .menu-in {
+    animation: menu-in 200ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-paper);

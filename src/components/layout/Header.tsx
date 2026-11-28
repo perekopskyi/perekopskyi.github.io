@@ -1,22 +1,37 @@
-import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState, type MouseEvent } from "react";
 import { publishedRoles } from "../../data/experience.ts";
 import { site } from "../../data/site.ts";
 import { useActiveSection } from "../../hooks/useActiveSection.ts";
 import { ThemeToggle } from "../ui/ThemeToggle.tsx";
 
 // Built once from static data, so the list is stable across renders.
+// Section links point at "/" with a hash, so they also work from a project page.
 const links = [
-  { href: "#about", label: "About" },
-  ...(publishedRoles().length > 0 ? [{ href: "#experience", label: "Experience" }] : []),
-  { href: "#work", label: "Work" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { id: "about", label: "About" },
+  ...(publishedRoles().length > 0 ? [{ id: "experience", label: "Experience" }] : []),
+  { id: "work", label: "Work" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
-const sectionIds = links.map((link) => link.href.slice(1));
+const sectionIds = links.map((link) => link.id);
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
-  const activeId = useActiveSection(sectionIds);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const activeId = useActiveSection(sectionIds, pathname);
+  const navigate = useNavigate();
+
+  // A plain <a href="/#id"> navigated by the router: client-side from any page,
+  // and aria-current stays ours (Link would mark every "/" link as the current page).
+  const goToSection = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    setOpen(false);
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    void navigate({ to: "/", hash: id });
+  };
 
   useEffect(() => {
     if (!open) {
@@ -41,11 +56,11 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper">
-      <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between px-6 md:px-10">
+      <div className="mx-auto flex h-16 w-full max-w-280 items-center justify-between px-6 md:px-10">
         <div className="flex min-w-0 items-baseline gap-4">
-          <a href="#top" className="truncate font-serif text-xl tracking-tight text-ink">
+          <Link to="/" hash="top" className="truncate font-serif text-xl tracking-tight text-ink">
             {site.fullName}
-          </a>
+          </Link>
           <p className="hidden text-xs tracking-[0.14em] text-muted uppercase lg:block">
             {site.role}
           </p>
@@ -65,23 +80,23 @@ export const Header = () => {
             aria-label="Sections"
             className={
               open
-                ? "absolute inset-x-0 top-16 border-b border-line bg-paper px-6 py-4 md:static md:inset-auto md:border-0 md:p-0"
+                ? "menu-in absolute inset-x-0 top-16 border-b border-line bg-paper px-6 py-4 md:static md:inset-auto md:animate-none md:border-0 md:p-0"
                 : "hidden md:block"
             }
           >
             <ul className="flex flex-col md:flex-row md:gap-8">
               {links.map((link) => {
                 // The current section is marked by an underline and aria-current, not by colour alone.
-                const active = link.href === `#${activeId}`;
+                const active = link.id === activeId;
                 return (
-                  <li key={link.href}>
+                  <li key={link.id}>
                     <a
-                      href={link.href}
+                      href={`/#${link.id}`}
                       aria-current={active ? "true" : undefined}
                       className={`inline-flex min-h-11 items-center text-sm text-ink underline-offset-4 ${
                         active ? "underline decoration-2" : "hover:underline"
                       }`}
-                      onClick={() => setOpen(false)}
+                      onClick={(event) => goToSection(event, link.id)}
                     >
                       {link.label}
                     </a>

@@ -2,6 +2,16 @@ export type ProjectStatus = "live" | "mvp" | "concept" | "experimental" | "confi
 
 export type CoverKind = "bracket" | "garden" | "monitor" | "e2e" | "commercial";
 
+/** A screenshot in public/projects/, exported as `<file>-960.webp` and `<file>-1920.webp`. */
+export interface ProjectImage {
+  /** Path stem under /projects/, e.g. "charity-admin/dashboard". */
+  file: string;
+  alt: string;
+  /** Intrinsic size of the 1920w file. */
+  width: number;
+  height: number;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -14,7 +24,10 @@ export interface Project {
   status: ProjectStatus;
   statusLabel: string;
   published: boolean;
-  cover: CoverKind;
+  /** Illustrated cover, used when the project has no gallery. */
+  cover?: CoverKind;
+  /** Screenshots. The first one replaces the cover on the card. */
+  gallery?: ProjectImage[];
 }
 
 export interface SkillGroup {
