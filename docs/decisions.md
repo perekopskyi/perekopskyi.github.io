@@ -17,6 +17,7 @@ The site has one job: help a hiring manager verify a senior full-stack CV in fiv
 - Commercial or NDA work stays `published: false` until it can be described without breaking confidentiality. NDA work can be published without the product name, as the charity admin panel is.
 - Screenshots never show personal data or test numbers presented as results. Personal data is blurred before an image enters the repository; the originals stay out of git.
 - The CV PDF lists outcomes only for live projects and stays at two pages.
+- Certifications sit below Education in the Experience section, not in their own nav section, until there are several substantial ones. Each course name links to the issuer's public verification page; course length is not shown. The CV lists them one line each, without links.
 
 ## Design
 

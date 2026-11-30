@@ -1,4 +1,6 @@
-import { education, publishedRoles } from "../../data/experience.ts";
+import { ArrowUpRight } from "lucide-react";
+import { certifications, education, publishedRoles } from "../../data/experience.ts";
+import { monthYear } from "../../lib/dates.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
 import { Reveal } from "../ui/Reveal.tsx";
 import { SectionHeading } from "../ui/SectionHeading.tsx";
@@ -72,24 +74,73 @@ export const Experience = () => {
             </li>
           ))}
         </ol>
-        {education.length > 0 ? (
-          <div className="mt-16 border-t border-line pt-8">
-            <h3 className="text-xs tracking-[0.16em] text-muted uppercase">Education</h3>
-            <ul className="mt-4 space-y-4">
-              {education.map((item) => (
-                <li key={item.id}>
-                  <p className="font-serif text-xl font-[520] tracking-tight text-ink">{item.institution}</p>
-                  <p className="text-sm text-muted">
-                    {item.degree}
-                    <span aria-hidden="true"> · </span>
-                    {item.period}
-                  </p>
-                </li>
-              ))}
-            </ul>
+        {education.length > 0 || certifications.length > 0 ? (
+          <div className="mt-16 space-y-12 border-t border-line pt-8">
+            <Education />
+            <Certifications />
           </div>
         ) : null}
       </PageContainer>
     </section>
+  );
+};
+
+const Education = () => {
+  if (education.length === 0) {
+    return null;
+  }
+
+  return (
+    <div>
+      <h3 className="text-xs tracking-[0.16em] text-muted uppercase">Education</h3>
+      <ul className="mt-4 space-y-4">
+        {education.map((item) => (
+          <li key={item.id}>
+            <p className="font-serif text-xl font-[520] tracking-tight text-ink">{item.institution}</p>
+            <p className="text-sm text-muted">
+              {item.degree}
+              <span aria-hidden="true"> · </span>
+              {item.period}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+/** Each course name links to the issuer's public verification page. */
+const Certifications = () => {
+  if (certifications.length === 0) {
+    return null;
+  }
+
+  return (
+    <div>
+      <h3 className="text-xs tracking-[0.16em] text-muted uppercase">Certifications</h3>
+      <ul className="mt-2 space-y-2">
+        {certifications.map((item) => (
+          <li key={item.id}>
+            {/* Inline-block, not flex, so a wrapped name keeps the arrow after its last
+                word; py-2 keeps a one-line name's touch target at 44px. */}
+            <a
+              href={item.verifyUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-block py-2 text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              {item.name}
+              <ArrowUpRight className="ml-1 inline size-4 align-[-0.125em]" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <p className="text-sm text-muted">
+              {item.issuer}
+              <span aria-hidden="true"> · </span>
+              <time dateTime={item.completed}>{monthYear(item.completed)}</time>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 };

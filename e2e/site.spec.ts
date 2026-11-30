@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { cvLinked, cvPath } from "../src/data/cv.ts";
+import { certifications } from "../src/data/experience.ts";
 import { site } from "../src/data/site.ts";
 
 /** Finishes scroll-reveal animations so assertions see the final state. */
@@ -105,6 +106,19 @@ test("has no serious accessibility violations", async ({ page }) => {
     (violation) => violation.impact === "serious" || violation.impact === "critical",
   );
   expect(serious.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+});
+
+test("lists every certification with a link to its public verification page", async ({ page }) => {
+  await page.goto("/");
+  const block = page.locator("#experience").getByRole("heading", { name: "Certifications" }).locator("..");
+
+  await expect(block.getByRole("listitem")).toHaveCount(certifications.length);
+  for (const item of certifications) {
+    const link = block.getByRole("link", { name: `${item.name} (opens in a new tab)` });
+    await expect(link).toHaveAttribute("href", item.verifyUrl);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(block.locator(`time[datetime="${item.completed}"]`)).toBeAttached();
+  }
 });
 
 test("serves the CV as a PDF and links to it only once experience is published", async ({
