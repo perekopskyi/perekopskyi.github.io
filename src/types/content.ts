@@ -57,6 +57,17 @@ export interface Education {
   period: string;
 }
 
+export interface Certification {
+  id: string;
+  /** Course title exactly as on the certificate. */
+  name: string;
+  issuer: string;
+  /** Completion date as ISO `YYYY-MM-DD`. */
+  completed: string;
+  /** Public page where anyone can check the certificate. */
+  verifyUrl: string;
+}
+
 export interface Language {
   name: string;
   level: string;

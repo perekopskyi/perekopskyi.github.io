@@ -1,8 +1,9 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import { shippedProjects } from "../data/cv.ts";
-import { education, publishedRoles } from "../data/experience.ts";
+import { certifications, education, publishedRoles } from "../data/experience.ts";
 import { site } from "../data/site.ts";
+import { monthYear } from "../lib/dates.ts";
 import { skillGroups } from "../data/skills.ts";
 
 // Built-in PDF fonts keep the file small and the text extractable by ATS parsers.
@@ -47,6 +48,8 @@ const styles = StyleSheet.create({
   skillRow: { flexDirection: "row", marginBottom: 3 },
   skillLabel: { width: 120, fontFamily: "Helvetica-Bold" },
   skillItems: { flex: 1 },
+  certRow: { flexDirection: "row", justifyContent: "space-between", marginBottom: 3 },
+  certName: { flex: 1, marginRight: 12 },
 });
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -181,6 +184,18 @@ export function CvDocument() {
           </Section>
         ) : null}
 
+        {certifications.length > 0 ? (
+          <Section title="Certifications">
+            {certifications.map((item) => (
+              <View key={item.id} style={styles.certRow} wrap={false}>
+                <Text style={styles.certName}>
+                  {item.name} — {item.issuer}
+                </Text>
+                <Text style={styles.entryMeta}>{monthYear(item.completed)}</Text>
+              </View>
+            ))}
+          </Section>
+        ) : null}
       </Page>
     </Document>
   );

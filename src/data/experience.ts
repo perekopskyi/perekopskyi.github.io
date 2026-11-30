@@ -1,4 +1,4 @@
-import type { Education, Role } from "../types/content.ts";
+import type { Certification, Education, Role } from "../types/content.ts";
 
 /**
  * Employment history, newest first. Source: the owner's CV.
@@ -86,6 +86,45 @@ export const education: Education[] = [
     degree: "Master's degree with honors, Information and Measurement Technologies",
     location: "Dnipro, Ukraine",
     period: "2010 — 2015",
+  },
+];
+
+/**
+ * Completed courses, newest first. Source: the owner's certificates of completion.
+ * Each verifyUrl is the issuer's public page for that certificate ID.
+ */
+export const certifications: Certification[] = [
+  {
+    id: "software-architecture-foundations",
+    name: "Software Architecture Foundations",
+    issuer: "LinkedIn Learning",
+    completed: "2026-11-30",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/64528ef862304adb157daa61776e51fcf409d6115bb6f5d7e94ff3fec83c6bef",
+  },
+  {
+    id: "react-securing-applications",
+    name: "React: Securing Applications",
+    issuer: "LinkedIn Learning",
+    completed: "2026-10-30",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/5b2fbfc2df5bb9e8fb937cdc548dcc073288b7112829ba33b758583ab3823650",
+  },
+  {
+    id: "claude-code-in-practice",
+    name: "Claude Code in Practice: Configuring Projects, Workflows, and Agents",
+    issuer: "LinkedIn Learning",
+    completed: "2026-10-27",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/b56c27ff571a929e745a840968a87f7038f50738b5b830e591feaada890a4320",
+  },
+  {
+    id: "claude-101",
+    name: "Claude 101 by Anthropic",
+    issuer: "LinkedIn Learning",
+    completed: "2026-10-22",
+    verifyUrl:
+      "https://www.linkedin.com/learning/certificates/db1cc91b3c57a4681fef9c8d5e71a55627d6b4131568b81718abe8f01cfcc9b8",
   },
 ];
 
