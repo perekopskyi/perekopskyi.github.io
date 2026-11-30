@@ -4,7 +4,9 @@ import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { CvDocument } from "./cv/CvDocument.tsx";
 import { cvPath } from "./data/cv.ts";
+import { visibleProjects } from "./data/projects.ts";
 import { site } from "./data/site.ts";
+import { projectShareImagePath, shareImageSize } from "./lib/images.ts";
 import { pageHeadHtml } from "./lib/pageMeta.ts";
 import { createAppRouter, prerenderPaths } from "./router.tsx";
 
@@ -21,6 +23,19 @@ export async function render(path: string): Promise<string> {
 
 /** Paths to prerender, and the page-specific head tags for each. */
 export { pageHeadHtml, prerenderPaths };
+
+/**
+ * Link-preview images to generate: each project with screenshots gets its first
+ * one cropped to the share size. `source` is relative to public/, `path` to dist/.
+ */
+export function shareImages(): { source: string; path: string }[] {
+  return visibleProjects().flatMap((project) => {
+    const first = project.gallery?.[0];
+    return first ? [{ source: `projects/${first.file}-1920.webp`, path: projectShareImagePath(project.id) }] : [];
+  });
+}
+
+export { shareImageSize };
 
 /** Canonical site URL, used for sitemap.xml. */
 export const siteUrl: string = site.url;

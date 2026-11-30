@@ -51,6 +51,32 @@ test("prerenders a page for every published project, readable without JavaScript
   await context.close();
 });
 
+test("project pages preview their first screenshot when shared, others the site card", async ({
+  page,
+  request,
+}) => {
+  for (const project of visibleProjects()) {
+    await page.goto(projectPath(project.id));
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+
+    const first = project.gallery?.[0];
+    const image = first
+      ? new URL(`${projectPath(project.id)}og.jpg`, site.url).href
+      : new URL("/og.png", site.url).href;
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", image);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", image);
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+      "content",
+      first ? first.alt : `${site.fullName}, ${site.role}`,
+    );
+
+    // The image is served from this build, not just referenced.
+    const response = await request.get(new URL(image).pathname);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe(first ? "image/jpeg" : "image/png");
+  }
+});
+
 test("hydrates a project page without errors", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto(projectPath(charity.id));
