@@ -52,6 +52,7 @@ test("has meta tags and structured data from site data", async ({ page }) => {
     "content",
     "https://perekopskyi.github.io/og.png",
   );
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
 
   const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
   const data = JSON.parse(jsonLd ?? "{}");
