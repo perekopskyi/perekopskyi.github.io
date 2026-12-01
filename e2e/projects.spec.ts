@@ -95,8 +95,21 @@ test("lists selected work in order, with a screenshot on the charity admin card"
     "Garden society management panel",
   ]);
 
-  const card = page.locator("#work article").nth(1);
-  await expect(card.locator("img")).toHaveAttribute("srcset", /charity-admin\/dashboard-1920\.webp 1920w/);
+  // A project with screenshots shows the first one instead of its SVG cover,
+  // and the srcset names the large file at its real width.
+  for (const project of visibleProjects()) {
+    const card = page.locator("#work article").filter({ has: page.getByRole("heading", { name: project.name }) });
+    if ((await card.count()) === 0) continue; // Exploring items render as a list, not cards.
+    const first = project.gallery?.[0];
+    if (first) {
+      await expect(card.locator("img")).toHaveAttribute(
+        "srcset",
+        `/projects/${first.file}-960.webp 960w, /projects/${first.file}-1920.webp ${first.width}w`,
+      );
+    } else {
+      await expect(card.locator("img")).toHaveCount(0);
+    }
+  }
 });
 
 test("opens a project page client-side from its card and comes back", async ({ page }) => {
