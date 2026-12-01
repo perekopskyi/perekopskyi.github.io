@@ -1,5 +1,5 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { shippedProjects } from "../data/cv.ts";
 import { certifications, education, publishedRoles } from "../data/experience.ts";
 import { site } from "../data/site.ts";
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   role: { marginTop: 4, fontSize: 11, color: muted },
   contacts: { marginTop: 8, flexDirection: "row", flexWrap: "wrap", color: muted },
   contactItem: { marginRight: 12 },
-  section: { marginTop: 18 },
+  section: { marginTop: 12 },
   sectionTitle: {
     // No letter spacing: spaced capitals extract as "S U M M A R Y" in ATS parsers.
     fontSize: 8.5,
@@ -35,9 +35,9 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
     borderBottomWidth: 0.75,
     borderBottomColor: line,
-    marginBottom: 8,
+    marginBottom: 6,
   },
-  entry: { marginBottom: 10 },
+  entry: { marginBottom: 8 },
   entryHeader: { flexDirection: "row", justifyContent: "space-between" },
   entryTitle: { fontFamily: "Helvetica-Bold", fontSize: 10.5 },
   entryMeta: { color: muted },
@@ -53,10 +53,16 @@ const styles = StyleSheet.create({
 });
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
+  // The title and the first entry share an unbreakable block, so a title never
+  // sits alone at the bottom of a page with its content on the next one.
+  const [first, ...rest] = Children.toArray(children);
   return (
     <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {children}
+      <View wrap={false}>
+        <Text style={styles.sectionTitle}>{title}</Text>
+        {first}
+      </View>
+      {rest}
     </View>
   );
 }
