@@ -13,7 +13,24 @@ export const projects: Project[] = [
     summary:
       "A tournament management application I architected and launched at LOW6, from scratch to production in two months, with AI-assisted development tools. The product is a reusable tournament architecture, so standing up another sport does not mean starting over.",
     category: "LOW6",
-    technologies: [],
+    // From the three apps' package.json: public bracket, admin builder, and backend service.
+    technologies: [
+      "React",
+      "TypeScript",
+      "TanStack Router",
+      "TanStack Query",
+      "Zustand",
+      "Tailwind CSS",
+      "Radix UI",
+      "i18next",
+      "Node.js",
+      "Fastify",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Redis",
+      "Azure Blob Storage",
+      "Vitest",
+    ],
     achievements: [
       "Reached 10,000+ users.",
       "Built a reusable tournament architecture.",
