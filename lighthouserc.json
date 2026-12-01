@@ -8,7 +8,8 @@
       },
       "url": [
         "http://localhost/",
-        "http://localhost/projects/charity-admin-panel/"
+        "http://localhost/projects/charity-admin-panel/",
+        "http://localhost/projects/sport-bracket-builder/"
       ]
     },
     "assert": {
