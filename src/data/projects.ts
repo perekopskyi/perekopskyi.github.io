@@ -24,6 +24,50 @@ export const projects: Project[] = [
     statusLabel: "In production",
     published: true,
     cover: "bracket",
+    gallery: [
+      {
+        file: "bracket-builder/public-bracket",
+        alt: "Public bracket for a 64-team tournament: the East region from the Round of 64 to the Elite 8, with seeds, win percentages, and possible points per pick",
+        width: 1661,
+        height: 1144,
+      },
+      {
+        file: "bracket-builder/admin-brackets",
+        alt: "Admin panel: brackets across customers with size, participants, pick deadlines, and status (customer names blurred)",
+        width: 1856,
+        height: 1142,
+      },
+      {
+        file: "bracket-builder/admin-tournaments",
+        alt: "Admin panel: tournaments as reusable presets, each with its bracket count and status",
+        width: 1858,
+        height: 1142,
+      },
+      {
+        file: "bracket-builder/admin-settings",
+        alt: "Admin panel: custom round and region names per tournament, and leaderboard name display",
+        width: 1852,
+        height: 1139,
+      },
+      {
+        file: "bracket-builder/admin-assets",
+        alt: "Admin panel: image library with folders and files for bracket pages (client branding blurred)",
+        width: 1858,
+        height: 1144,
+      },
+      {
+        file: "bracket-builder/hockey-full-view",
+        alt: "Public bracket for a hockey playoff challenge: the full view of both conferences from the Sweet 16 to the Championship, with seeds and series scores",
+        width: 1920,
+        height: 1041,
+      },
+      {
+        file: "bracket-builder/leaderboard",
+        alt: "Public leaderboard: rank and points per player for the selected tournament (player names blurred)",
+        width: 1920,
+        height: 1035,
+      },
+    ],
   },
   {
     id: "charity-admin-panel",

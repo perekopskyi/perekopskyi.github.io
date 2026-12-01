@@ -2,12 +2,15 @@ export type ProjectStatus = "live" | "mvp" | "concept" | "experimental" | "confi
 
 export type CoverKind = "bracket" | "garden" | "monitor" | "e2e" | "commercial";
 
-/** A screenshot in public/projects/, exported as `<file>-960.webp` and `<file>-1920.webp`. */
+/**
+ * A screenshot in public/projects/, exported as `<file>-960.webp` and `<file>-1920.webp`.
+ * The large file is 1920 wide, or the original width when the capture is narrower (never upscaled).
+ */
 export interface ProjectImage {
   /** Path stem under /projects/, e.g. "charity-admin/dashboard". */
   file: string;
   alt: string;
-  /** Intrinsic size of the 1920w file. */
+  /** Intrinsic size of the large (`-1920`) file. */
   width: number;
   height: number;
 }

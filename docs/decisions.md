@@ -32,7 +32,7 @@ The site has one job: help a hiring manager verify a senior full-stack CV in fiv
 ## Performance
 
 - Fonts are self-hosted, latin subset, `font-display: swap`, only the weights in use.
-- Screenshots live in `public/projects/<project>/` as WebP at 960w and 1920w (`<name>-960.webp`, `<name>-1920.webp`), served with `srcset`, explicit `width` and `height`, `decoding="async"`, and `loading="lazy"` except above the fold. A project page's link preview (`og:image`, `og:type` `article`) is its first screenshot, cropped to 1200×630 JPEG at build time, so no extra image is committed; projects without screenshots use the site card. The Lighthouse budget (performance ≥ 0.9; accessibility, best practices, SEO ≥ 0.95) checks `/` and one project page.
+- Screenshots live in `public/projects/<project>/` as WebP at 960w and 1920w (`<name>-960.webp`, `<name>-1920.webp`; narrower captures are not upscaled), served with `srcset`, explicit `width` and `height`, `decoding="async"`, and `loading="lazy"` except above the fold. A project page's link preview (`og:image`, `og:type` `article`) is its first screenshot, cropped to 1200×630 JPEG at build time, so no extra image is committed; projects without screenshots use the site card. The Lighthouse budget (performance ≥ 0.9; accessibility, best practices, SEO ≥ 0.95) checks `/` and one project page.
 - Framer Motion is the only animation library; route transitions use the browser's View Transitions API and CSS. TanStack Router added about 31 kB gzip of JavaScript (123 → 154 kB). Revisit if the bundle grows further.
 
 ## Not on the site
