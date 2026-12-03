@@ -35,13 +35,16 @@
   --color-line: light-dark(#ddd6c8, #353029);
   --color-panel: light-dark(#e6e0d2, #211e19);
   --color-accent: light-dark(#1b4736, #8fc5a7);
+  /* The Contact band is dark in both themes: a dark ground and light text on it. */
+  --color-night: light-dark(#100f0d, #100f0d);
+  --color-on-night: light-dark(#f3f0e8, #f3f0e8);
 }
 
 /*
  * Theme: the system setting by default. The header toggle stores an explicit
  * choice as data-theme on <html>; an inline script in index.html applies it
  * before first paint, so the prerendered page never flashes the wrong theme.
- * Contact stays the one band that inverts the page in both themes.
+ * Contact stays the one dark band, on a dark texture, in both themes.
  */
 :root {
   color-scheme: light dark;
@@ -162,7 +165,18 @@ header {
   }
 
   #contact :focus-visible {
-    outline-color: var(--color-paper);
+    outline-color: var(--color-on-night);
+  }
+
+  /* Generated topographic texture (public/contact/); the colour underneath shows while it loads. */
+  #contact {
+    background: var(--color-night) url("/contact/bg-960.webp") right center / cover no-repeat;
+  }
+
+  @media (min-width: 768px) {
+    #contact {
+      background-image: url("/contact/bg-1920.webp");
+    }
   }
 
   section[id] {
