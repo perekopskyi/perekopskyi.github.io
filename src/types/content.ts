@@ -27,6 +27,8 @@ export interface Project {
   status: ProjectStatus;
   statusLabel: string;
   published: boolean;
+  /** False keeps a published project off the CV PDF, which stays at two pages. Pet projects use it. */
+  inCv?: boolean;
   /** Illustrated cover, used when the project has no gallery. */
   cover?: CoverKind;
   /** Screenshots. The first one replaces the cover on the card. */
@@ -76,6 +78,13 @@ export interface Language {
   level: string;
 }
 
+export interface Fact {
+  /** The figure, shown large. */
+  value: string;
+  /** What it counts, read after the figure. */
+  label: string;
+}
+
 export interface Site {
   /** Short name used in conversational copy ("Hi, I'm …"). */
   name: string;
@@ -90,6 +99,8 @@ export interface Site {
   summary: string;
   location: string;
   yearsLabel: string;
+  /** Headline figures in the About section. Only figures the owner has confirmed. */
+  facts: Fact[];
   languages: Language[];
   availability: string | null;
   email: string | null;
