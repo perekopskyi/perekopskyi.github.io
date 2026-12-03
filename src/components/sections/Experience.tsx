@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { certifications, education, publishedRoles } from "../../data/experience.ts";
 import { monthYear } from "../../lib/dates.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
@@ -28,6 +28,32 @@ const List = ({ title, items }: ListProps) => {
         ))}
       </ul>
     </>
+  );
+};
+
+/** The job's scope is secondary to outcomes, so it starts collapsed. Native <details> needs no JS. */
+const Scope = ({ items }: { items: string[] }) => {
+  if (items.length === 0) {
+    return null;
+  }
+  return (
+    <details className="group/scope mt-4">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-xs tracking-[0.16em] text-muted uppercase hover:text-ink [&::-webkit-details-marker]:hidden">
+        <span className="group-open/scope:hidden">Show scope</span>
+        <span className="hidden group-open/scope:inline">Hide scope</span>
+        <ChevronDown className="size-4 transition-transform group-open/scope:rotate-180" aria-hidden="true" />
+      </summary>
+      <ul className="mt-1 space-y-2">
+        {items.map((item) => (
+          <li key={item} className="grid grid-cols-[1rem_1fr] gap-2 text-sm leading-relaxed text-ink">
+            <span aria-hidden="true" className="text-muted">
+              —
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 };
 
@@ -65,7 +91,7 @@ export const Experience = () => {
                 ) : null}
                 <div className="max-w-2xl">
                   <List title="Outcomes" items={role.achievements} />
-                  <List title="Scope" items={role.responsibilities} />
+                  <Scope items={role.responsibilities} />
                 </div>
                 {role.technologies.length > 0 ? (
                   <p className="mt-6 text-sm text-muted">{role.technologies.join(" · ")}</p>
