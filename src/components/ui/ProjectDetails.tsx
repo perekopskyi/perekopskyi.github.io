@@ -33,14 +33,30 @@ export const ProjectPoints = ({ project }: ProjectPointsProps) => {
 
 interface ProjectStackProps {
   project: Project;
+  /** Show only the first `limit` technologies and count the rest. */
+  limit?: number;
 }
 
-export const ProjectStack = ({ project }: ProjectStackProps) => {
-  if (project.technologies.length === 0) {
+export const ProjectStack = ({ project, limit }: ProjectStackProps) => {
+  const { technologies } = project;
+  if (technologies.length === 0) {
     return null;
   }
 
-  return <p className="mt-6 text-sm text-muted">{project.technologies.join(" · ")}</p>;
+  const shown = limit === undefined ? technologies : technologies.slice(0, limit);
+  const hidden = technologies.length - shown.length;
+
+  return (
+    <p className="mt-6 text-sm text-muted">
+      {shown.join(" · ")}
+      {hidden > 0 ? (
+        <>
+          <span aria-hidden="true"> · </span>
+          <span>+{hidden} more</span>
+        </>
+      ) : null}
+    </p>
+  );
 };
 
 interface ProjectLinksProps {

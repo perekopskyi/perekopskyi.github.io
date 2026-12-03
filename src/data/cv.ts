@@ -20,6 +20,7 @@ export function shippedProjects(): Project[] {
     (project) =>
       project.published &&
       project.summary.trim() !== "" &&
+      project.inCv !== false &&
       (project.status === "live" || project.status === "mvp" || project.status === "confidential"),
   );
 }

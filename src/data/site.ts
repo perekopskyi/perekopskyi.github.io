@@ -14,9 +14,14 @@ export const site: Site = {
     "Senior Full-stack Engineer with 8 years of experience. React and TypeScript on the front, Node.js, Fastify, and PostgreSQL behind it. Features for NFL, NBA, and NHL products used by millions.",
   headline: "React and TypeScript on the front, Node.js, Fastify, and PostgreSQL behind it.",
   summary:
-    "For the last three years I owned features end-to-end for NFL, NBA, and NHL sports and gaming products used by millions. I architected and launched a Tournament Bracket Builder from scratch in two months that reached 10,000+ users, and cut load times by 20% through profiling and code splitting.",
-  location: "Kamianske (Dnipro), Ukraine",
+    "For the last three years I owned features and projects end-to-end for WTA, NFL, NBA, and NHL sports and gaming products used by millions. I architected and launched a Tournament Bracket Builder from scratch in two months that reached 10,000+ users.",
+  location: "Dnipro, Ukraine",
   yearsLabel: "8 years",
+  facts: [
+    { value: "8 years", label: "Building production web applications" },
+    { value: "30+", label: "Projects shipped to production" },
+    { value: "Millions", label: "Users of the NFL, NBA, and NHL products I built features for" },
+  ],
   languages: [
     { name: "Ukrainian", level: "Native" },
     { name: "English", level: "B2 Upper-Intermediate" },

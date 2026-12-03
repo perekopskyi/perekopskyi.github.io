@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { Project } from "../../types/content.ts";
-import { ProjectLinks, ProjectPoints, ProjectStack } from "./ProjectDetails.tsx";
+import { ProjectLinks, ProjectStack } from "./ProjectDetails.tsx";
 import { ProjectMedia } from "./ProjectMedia.tsx";
 import { Reveal } from "./Reveal.tsx";
 
@@ -10,7 +10,10 @@ interface ProjectCardProps {
   reversed: boolean;
 }
 
-/** The title links to the project page; its ::after overlay makes the whole card clickable. */
+/**
+ * The title links to the project page; its ::after overlay makes the whole card clickable.
+ * The card stays short: points and the full stack live on the project page.
+ */
 export const ProjectCard = ({ project, index, reversed }: ProjectCardProps) => {
   const indexLabel = String(index).padStart(2, "0");
 
@@ -37,8 +40,7 @@ export const ProjectCard = ({ project, index, reversed }: ProjectCardProps) => {
         </Link>
       </h3>
       <p className="mt-4 max-w-xl text-pretty leading-relaxed text-ink">{project.summary}</p>
-      <ProjectPoints project={project} />
-      <ProjectStack project={project} />
+      <ProjectStack project={project} limit={6} />
       <ProjectLinks project={project} />
     </Reveal>
   );

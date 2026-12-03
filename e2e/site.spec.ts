@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { cvLinked, cvPath } from "../src/data/cv.ts";
-import { certifications } from "../src/data/experience.ts";
+import { cvLinked, cvPath, shippedProjects } from "../src/data/cv.ts";
+import { certifications, publishedRoles } from "../src/data/experience.ts";
 import { site } from "../src/data/site.ts";
 
 /** Finishes scroll-reveal animations so assertions see the final state. */
@@ -121,6 +121,21 @@ test("lists every certification with a link to its public verification page", as
   }
 });
 
+test("collapses each role's scope until asked", async ({ page }) => {
+  const role = publishedRoles().find((item) => item.responsibilities.length > 0);
+  if (!role) return;
+  await page.goto("/");
+  await showAllContent(page);
+  const scopeItem = page.locator("#experience").getByText(role.responsibilities[0], { exact: true });
+  await expect(scopeItem).toBeHidden();
+
+  const toggle = page.locator("#experience li").filter({ hasText: role.company }).getByText("Show scope");
+  await toggle.click();
+  await expect(scopeItem).toBeVisible();
+  await page.locator("#experience li").filter({ hasText: role.company }).getByText("Hide scope").click();
+  await expect(scopeItem).toBeHidden();
+});
+
 test("serves the CV as a PDF and links to it only once experience is published", async ({
   page,
   request,
@@ -134,6 +149,8 @@ test("serves the CV as a PDF and links to it only once experience is published",
   expect(pdf.toString("latin1")).not.toMatch(/\/Subtype\s*\/Link|\/URI/);
   // A senior CV stays at two pages at most.
   expect(pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0).toBeLessThanOrEqual(2);
+  // Pet projects stay on the site only.
+  expect(shippedProjects().map((project) => project.id)).not.toContain("kingdom-defense");
 
   await page.goto("/");
   const heroLink = page.getByRole("link", { name: "Download CV (PDF)" });
@@ -205,6 +222,20 @@ test.describe("dark colour scheme", () => {
     await page.goto("/");
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     expect(background).toBe("rgb(22, 20, 17)");
+  });
+
+  test("keeps the Contact band dark, on its texture, with light text", async ({ page }) => {
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    const style = await contact.evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return { background: computed.backgroundColor, image: computed.backgroundImage, color: computed.color };
+    });
+    expect(style.background).toBe("rgb(16, 15, 13)");
+    expect(style.image).toContain("/contact/bg-");
+    expect(style.color).toBe("rgb(243, 240, 232)");
+    const response = await page.request.get(style.image.match(/url\("?([^")]+)"?\)/)![1]!);
+    expect(response.ok()).toBe(true);
   });
 
   test("has no serious accessibility violations", async ({ page }) => {

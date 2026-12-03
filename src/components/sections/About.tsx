@@ -1,12 +1,7 @@
+import { site } from "../../data/site.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
 import { Reveal } from "../ui/Reveal.tsx";
 import { SectionHeading } from "../ui/SectionHeading.tsx";
-
-const facts = [
-  { value: "8 years", label: "Shipping production web applications" },
-  { value: "Millions", label: "Users of the NFL, NBA, and NHL products I built features for" },
-  { value: "−20%", label: "Load time, through profiling and code splitting" },
-];
 
 export const About = () => {
   return (
@@ -31,7 +26,7 @@ export const About = () => {
           </div>
         </Reveal>
         <ul className="mt-14 grid border-t border-line sm:grid-cols-3">
-            {facts.map((fact, index) => (
+            {site.facts.map((fact, index) => (
               <li
                 key={fact.value}
                 className="border-b border-line py-6 last:border-b-0 sm:border-r sm:border-b-0 sm:px-6 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"

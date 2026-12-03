@@ -49,7 +49,7 @@ function visibleValue(href: string): string {
 
 export const Contact = () => {
   return (
-    <section id="contact" className="bg-ink text-paper">
+    <section id="contact" className="bg-night text-on-night">
       <PageContainer className="py-20 md:py-28">
         <Reveal>
           <h2 className="max-w-3xl font-serif text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05] font-[520] tracking-[-0.03em] text-balance">
@@ -72,7 +72,7 @@ export const Contact = () => {
                     {...(link.download ? { download: "" } : {})}
                   >
                     <span className="text-xs tracking-[0.16em] uppercase">{link.label}</span>
-                    <span className="flex max-w-full min-w-0 flex-wrap items-center gap-2 font-serif text-2xl leading-tight font-[520] wrap-anywhere underline decoration-paper/40 underline-offset-4 hover:decoration-paper sm:text-3xl">
+                    <span className="flex max-w-full min-w-0 flex-wrap items-center gap-2 font-serif text-2xl leading-tight font-[520] wrap-anywhere underline decoration-on-night/40 underline-offset-4 hover:decoration-on-night sm:text-3xl">
                       <span className="min-w-0">{withBreakPoints(link.display ?? visibleValue(link.href))}</span>
                       {external ? <ArrowUpRight className="size-5" aria-hidden="true" /> : null}
                       {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
