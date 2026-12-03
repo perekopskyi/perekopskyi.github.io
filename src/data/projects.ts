@@ -161,6 +161,108 @@ export const projects: Project[] = [
     statusLabel: "MVP",
     published: true,
     cover: "garden",
+    // Captured from a local dev build in English; names and emails are blurred.
+    gallery: [
+      {
+        file: "garden-panel/plots",
+        alt: "Board panel plot register: 396 plots with account numbers, owner, street, area, and reading status, with search, a filter, and export",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        file: "garden-panel/plot",
+        alt: "A plot card with tabs for overview, owners, electricity, and history; the owner's name is blurred",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        file: "garden-panel/users",
+        alt: "Users list with roles such as Administrator, Gardener, and Plot user, and registration dates; names and emails are blurred",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        file: "garden-panel/projects",
+        alt: "Community projects with sample data: a power line upgrade, alley lighting, and a road repair, each with its stage and fundraising progress",
+        width: 1920,
+        height: 1200,
+      },
+      {
+        file: "garden-panel/register",
+        alt: "Create an account dialog on the public site with first name, last name, patronymic, email, and password fields",
+        width: 1920,
+        height: 1200,
+      },
+    ],
+  },
+  {
+    id: "kingdom-defense",
+    name: "Kingdom Defense",
+    summary:
+      "A browser tower defense game I built as a pet project with AI-assisted development tools. A fixed-step simulation runs apart from the PixiJS renderer, the animated pixel art is drawn in code, and a Fastify and PostgreSQL backend keeps accounts and a leaderboard. It runs in Docker on my home server.",
+    category: "Game",
+    // From the web, API, and shared packages' package.json.
+    technologies: [
+      "TypeScript",
+      "React",
+      "PixiJS",
+      "GSAP",
+      "Zustand",
+      "Zod",
+      "Vite",
+      "Node.js",
+      "Fastify",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Vitest",
+      "Playwright",
+      "Docker",
+      "GitHub Actions",
+    ],
+    achievements: [
+      "Ten waves, five enemy types including a boss, and four tower types with three upgrade levels each.",
+      "Fixed-step game loop and state machine for waves, pause, game speed, victory, and defeat.",
+      "Pixel art written as palette data, packed into one texture atlas at startup, and scaled pixel-perfect to any screen.",
+      "Accounts with JWT, saved scores, and a leaderboard on Fastify, PostgreSQL, and Drizzle ORM.",
+      "Unit, integration, and Playwright end-to-end tests in GitHub Actions CI.",
+    ],
+    status: "mvp",
+    statusLabel: "Pet project",
+    published: true,
+    inCv: false,
+    // Captured from a dev scenario that sends every enemy type in one wave.
+    gallery: [
+      {
+        file: "kingdom-defense/battle",
+        alt: "Kingdom Defense mid-wave: a crowned ogre boss, goblins, and bats march along a dirt road past archer, mage, cannon, and poison towers toward a castle",
+        width: 1920,
+        height: 1440,
+      },
+      {
+        file: "kingdom-defense/boss",
+        alt: "The boss leaves the cave at the start of the road under a \"The warlord approaches!\" banner while towers fire at the enemies ahead of it",
+        width: 1920,
+        height: 1440,
+      },
+      {
+        file: "kingdom-defense/tower",
+        alt: "A selected level 2 mage tower with its range circle and a panel showing damage, range, attack rate, and upgrade and sell buttons",
+        width: 1920,
+        height: 1440,
+      },
+      {
+        file: "kingdom-defense/build",
+        alt: "Build phase before the first wave: eight towers placed along the road, the tower bar with prices below, and a hint on how to build",
+        width: 1920,
+        height: 1440,
+      },
+      {
+        file: "kingdom-defense/menu",
+        alt: "Main menu over the dimmed map: the Kingdom Defense title, Start game and Leaderboard buttons, and a link to sign in to save scores",
+        width: 1920,
+        height: 1440,
+      },
+    ],
   },
   {
     id: "react-performance-monitor",
@@ -177,7 +279,7 @@ export const projects: Project[] = [
     ],
     status: "concept",
     statusLabel: "Concept",
-    published: true,
+    published: false,
     cover: "monitor",
   },
   {
@@ -195,7 +297,7 @@ export const projects: Project[] = [
     ],
     status: "experimental",
     statusLabel: "Experiment",
-    published: true,
+    published: false,
     cover: "e2e",
   },
   {

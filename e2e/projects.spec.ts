@@ -89,17 +89,20 @@ test("lists selected work in order, with a screenshot on the charity admin card"
 }) => {
   await page.goto("/");
   const titles = await page.locator("#work article h3").allTextContents();
-  expect(titles.slice(0, 3)).toEqual([
+  expect(titles.slice(0, 4)).toEqual([
     "Tournament Bracket Builder",
     "Charity platform admin panel",
     "Garden society management panel",
+    "Kingdom Defense",
   ]);
+
+  // Concepts and experiments are unpublished, so there is no Exploring section.
+  await expect(page.getByRole("heading", { name: "Exploring" })).toHaveCount(0);
 
   // A project with screenshots shows the first one instead of its SVG cover,
   // and the srcset names the large file at its real width.
   for (const project of visibleProjects()) {
     const card = page.locator("#work article").filter({ has: page.getByRole("heading", { name: project.name }) });
-    if ((await card.count()) === 0) continue; // Exploring items render as a list, not cards.
     const first = project.gallery?.[0];
     if (first) {
       await expect(card.locator("img")).toHaveAttribute(
@@ -110,6 +113,26 @@ test("lists selected work in order, with a screenshot on the charity admin card"
       await expect(card.locator("img")).toHaveCount(0);
     }
   }
+});
+
+test("keeps cards short and shows the points and full stack on the project page", async ({ page }) => {
+  const project = visibleProjects().find((item) => item.id === "kingdom-defense");
+  if (!project) throw new Error("kingdom-defense is not published");
+  const hidden = project.technologies.length - 6;
+  expect(hidden).toBeGreaterThan(0);
+
+  await page.goto("/");
+  const card = page.locator("#work article").filter({ has: page.getByRole("heading", { name: project.name }) });
+  await expect(card.getByText(project.achievements[0])).toHaveCount(0);
+  await expect(card.getByText(`+${hidden} more`)).toBeVisible();
+  await expect(card.getByText(project.technologies.at(-1)!, { exact: false })).toHaveCount(0);
+
+  await page.goto(projectPath(project.id));
+  for (const item of project.achievements) {
+    await expect(page.getByText(item)).toBeVisible();
+  }
+  await expect(page.getByText(project.technologies.join(" · "))).toBeVisible();
+  await expect(page.getByText(/\+\d+ more/)).toHaveCount(0);
 });
 
 test("opens a project page client-side from its card and comes back", async ({ page }) => {
